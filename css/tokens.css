@@ -1,0 +1,66 @@
+
+/* 1. TOKENS DE BASE */
+
+:root {
+  /* Couleurs */
+  --bleu-nuit: #101827;
+  --bleu-surface: #1D293B;
+  --violet: #7C5CFC;
+  --cyan: #20C4D8;
+  --blanc: #FFFFFF;
+  --gris-clair: #CBD5E1;
+  --gris: #94A3B8;
+  --gris-fonce: #334155;
+
+  /* Typographie */
+  --police-titres: "Poppins", sans-serif;
+  --police-texte: "Inter", sans-serif;
+
+  /* Espacements */
+  --espace-1: 0.25rem;
+  --espace-2: 0.5rem;
+  --espace-3: 0.75rem;
+  --espace-4: 1rem;
+  --espace-5: 1.5rem;
+  --espace-6: 2rem;
+  --espace-7: 3rem;
+
+  /* Formes */
+  --arrondi-petit: 0.5rem;
+  --arrondi-moyen: 1rem;
+  --arrondi-grand: 1.5rem;
+  --arrondi-complet: 999px;
+
+  /* Animations */
+  --transition-rapide: 0.2s ease;
+  --transition-normale: 0.3s ease;
+}
+
+/* 2. TOKENS SEMANTIQUES - MODE SOMBRE */
+
+:root,
+[data-theme="sombre"] {
+  color-scheme: dark;
+
+  --couleur-fond: var(--bleu-nuit);
+  --couleur-surface: var(--bleu-surface);
+  --couleur-texte: var(--blanc);
+  --couleur-texte-secondaire: var(--gris-clair);
+  --couleur-principale: var(--violet);
+  --couleur-secondaire: var(--cyan);
+  --couleur-bordure: var(--gris-fonce);
+}
+
+/* 3. MODE CLAIR */
+
+[data-theme="clair"] {
+  color-scheme: light;
+
+  --couleur-fond: #F8FAFC;
+  --couleur-surface: #FFFFFF;
+  --couleur-texte: #101827;
+  --couleur-texte-secondaire: #475569;
+  --couleur-principale: #6941E8;
+  --couleur-secondaire: #087F91;
+  --couleur-bordure: #E2E8F0;
+}

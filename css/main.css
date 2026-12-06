@@ -1,0 +1,24 @@
+
+/* Organisation des fichiers CSS */
+
+@import url("./tokens.css");
+
+@layer reset, base, layout, components, utilities;
+
+/* Styles de base */
+@import url("./reset.css") layer(reset);
+@import url("./base.css") layer(base);
+
+/* Mise en page */
+@import url("./layout.css") layer(layout);
+
+/* Composants réutilisables */
+@import url("./components/navigation.css") layer(components);
+@import url("./components/bouton.css") layer(components);
+@import url("./components/carte-film.css") layer(components);
+@import url("./components/filtres.css") layer(components);
+@import url("./components/notation.css") layer(components);
+@import url("./components/champ.css") layer(components);
+
+/* Classes utilitaires */
+@import url("./utilities.css") layer(utilities);

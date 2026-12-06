@@ -1,0 +1,38 @@
+
+/* Classes utilitaires */
+
+/* Alignement du texte */
+.texte-centre {
+  text-align: center;
+}
+
+.texte-gauche {
+  text-align: left;
+}
+
+/* Espacement */
+.marge-haut {
+  margin-top: 2rem;
+}
+
+.marge-bas {
+  margin-bottom: 2rem;
+}
+
+/* Affichage */
+.masque {
+  display: none;
+}
+
+/* Accessibilité */
+.texte-masque {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

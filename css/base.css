@@ -1,0 +1,40 @@
+
+/* Styles généraux */
+
+body {
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-family: var(--police-texte);
+  transition: background-color var(--transition-normale),
+              color var(--transition-normale);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--police-titres);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+p {
+  color: var(--couleur-texte-secondaire);
+}
+
+a {
+  transition: color var(--transition-rapide);
+}
+
+a:hover {
+  color: var(--couleur-secondaire);
+}
+
+button {
+  border: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--couleur-secondaire);
+  outline-offset: 3px;
+}
