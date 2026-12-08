@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="sombre">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CineScope — Explorateur de films</title>
+  <meta name="description" content="CineScope, le catalogue cinéma : découvrez des films, consultez leurs fiches, notez-les et partagez votre avis.">
+  <link rel="icon" type="image/svg+xml" href="assets/icones/favicon.svg">
+  <script>
+    (() => {
+      try {
+        const enregistre = localStorage.getItem("cinescope:theme");
+        const systeme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "sombre" : "clair";
+        document.documentElement.dataset.theme = (enregistre === "clair" || enregistre === "sombre") ? enregistre : systeme;
+      } catch (erreur) {
+        document.documentElement.dataset.theme = "sombre";
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur entete__contenu">
+      <a class="navigation__marque" href="index.html">
+        <svg class="navigation__logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="16" cy="16" r="4" fill="currentColor"/>
+          <path d="M16 3.5v7M16 21.5v7M3.5 16h7M21.5 16h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>CineScope</span>
+      </a>
+
+      <nav class="navigation" aria-label="Navigation principale">
+        <button class="navigation__bascule" type="button" aria-expanded="false" aria-controls="menu-principal" data-bascule-menu>
+          <svg class="navigation__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span class="texte-masque" data-menu-texte>Ouvrir le menu</span>
+        </button>
+
+        <ul class="navigation__liste" id="menu-principal">
+          <li><a class="navigation__lien" href="index.html" aria-current="page">Accueil</a></li>
+          <li><a class="navigation__lien" href="pages/films.html">Films</a></li>
+          <li><a class="navigation__lien" href="pages/favoris.html">Favoris</a></li>
+          <li><a class="navigation__lien" href="pages/donner-avis.html">Donner son avis</a></li>
+        </ul>
+      </nav>
+
+      <button class="bouton-theme" type="button" data-bascule-theme aria-label="Activer le mode clair">
+        <svg class="bouton-theme__icone bouton-theme__icone--soleil" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+        </svg>
+        <svg class="bouton-theme__icone bouton-theme__icone--lune" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="bandeau" aria-labelledby="titre-bandeau">
+      <img class="bandeau__image" src="assets/images/bandeau-collection.svg" alt="" width="1600" height="700" fetchpriority="high">
+      <div class="conteneur bandeau__contenu">
+        <p class="bandeau__surtitre">Collection du moment</p>
+        <h1 class="bandeau__titre" id="titre-bandeau">Chaque film ouvre un monde.</h1>
+        <p class="bandeau__accroche">CineScope rassemble les films qui comptent : explorez le catalogue, lisez les fiches et partagez votre avis avec la communauté.</p>
+        <div class="bandeau__actions">
+          <a class="bouton bouton--principal" href="pages/films.html">Voir le catalogue</a>
+          <a class="bouton bouton--clair" href="pages/donner-avis.html">Donner son avis</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-genres">
+      <div class="conteneur">
+        <div class="section__entete">
+          <div>
+            <p class="surtitre">Explorer</p>
+            <h2 id="titre-genres">Parcourir par genre</h2>
+          </div>
+          <p>Un genre, une envie : accédez directement à la sélection correspondante.</p>
+        </div>
+        <ul class="puces">
+          <li><a class="puce" href="pages/films.html">Tous les films</a></li>
+          <li><a class="puce" href="pages/films.html?genre=drame">Drame</a></li>
+          <li><a class="puce" href="pages/films.html?genre=science-fiction">Science-fiction</a></li>
+          <li><a class="puce" href="pages/films.html?genre=comedie">Comédie</a></li>
+          <li><a class="puce" href="pages/films.html?genre=thriller">Thriller</a></li>
+          <li><a class="puce" href="pages/films.html?genre=romance">Romance</a></li>
+          <li><a class="puce" href="pages/films.html?genre=aventure">Aventure</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-affiche">
+      <div class="conteneur">
+        <div class="section__entete">
+          <div>
+            <p class="surtitre">Sélection</p>
+            <h2 id="titre-affiche">À l'affiche</h2>
+          </div>
+          <a class="bouton bouton--secondaire" href="pages/films.html">Tout le catalogue</a>
+        </div>
+
+        <ul class="grille-films">
+          <li>
+            <article class="carte-film" data-film>
+              <a class="carte-film__lien" href="pages/details-film.html?id=le-cartographe">
+                <div class="carte-film__affiche-conteneur">
+                  <img class="carte-film__affiche" src="assets/images/affiche-le-cartographe.svg" alt="Affiche du film Le Cartographe" width="600" height="900" loading="lazy">
+                </div>
+                <div class="carte-film__corps">
+                  <h3 class="carte-film__titre">Le Cartographe</h3>
+                  <p class="carte-film__meta">Aventure · 2024 · 2 h 07</p>
+                  <p class="notation carte-film__note">
+                    <span class="notation__etoiles" aria-hidden="true">
+                      <span class="notation__etoiles-fond">★★★★★</span>
+                      <span class="notation__etoiles-remplies" style="--note: 70%">★★★★★</span>
+                    </span>
+                    <span class="notation__valeur" aria-hidden="true">3,5/5</span>
+                    <span class="texte-masque">Note : 3,5 sur 5</span>
+                  </p>
+                </div>
+              </a>
+            </article>
+          </li>
+
+          <li>
+            <article class="carte-film" data-film>
+              <a class="carte-film__lien" href="pages/details-film.html?id=nebuleuse">
+                <div class="carte-film__affiche-conteneur">
+                  <img class="carte-film__affiche" src="assets/images/affiche-nebuleuse.svg" alt="Affiche du film Nébuleuse" width="600" height="900" loading="lazy">
+                </div>
+                <div class="carte-film__corps">
+                  <h3 class="carte-film__titre">Nébuleuse</h3>
+                  <p class="carte-film__meta">Science-fiction · 2023 · 2 h 12</p>
+                  <p class="notation carte-film__note">
+                    <span class="notation__etoiles" aria-hidden="true">
+                      <span class="notation__etoiles-fond">★★★★★</span>
+                      <span class="notation__etoiles-remplies" style="--note: 80%">★★★★★</span>
+                    </span>
+                    <span class="notation__valeur" aria-hidden="true">4/5</span>
+                    <span class="texte-masque">Note : 4 sur 5</span>
+                  </p>
+                </div>
+              </a>
+            </article>
+          </li>
+
+          <li>
+            <article class="carte-film" data-film>
+              <a class="carte-film__lien" href="pages/details-film.html?id=cendres-et-miel">
+                <div class="carte-film__affiche-conteneur">
+                  <img class="carte-film__affiche" src="assets/images/affiche-cendres-et-miel.svg" alt="Affiche du film Cendres et Miel" width="600" height="900" loading="lazy">
+                </div>
+                <div class="carte-film__corps">
+                  <h3 class="carte-film__titre">Cendres et Miel</h3>
+                  <p class="carte-film__meta">Romance · 2020 · 1 h 49</p>
+                  <p class="notation carte-film__note">
+                    <span class="notation__etoiles" aria-hidden="true">
+                      <span class="notation__etoiles-fond">★★★★★</span>
+                      <span class="notation__etoiles-remplies" style="--note: 90%">★★★★★</span>
+                    </span>
+                    <span class="notation__valeur" aria-hidden="true">4,5/5</span>
+                    <span class="texte-masque">Note : 4,5 sur 5</span>
+                  </p>
+                </div>
+              </a>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-presentation">
+      <div class="conteneur">
+        <div class="section__entete">
+          <div>
+            <p class="surtitre">CineScope</p>
+            <h2 id="titre-presentation">Un catalogue pensé pour les cinéphiles</h2>
+          </div>
+          <p>Découvrir, comparer, partager : trois gestes simples pour explorer le cinéma autrement.</p>
+        </div>
+
+        <div class="presentation__liste">
+          <article class="presentation__carte">
+            <span class="presentation__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-4.3-4.3"/>
+              </svg>
+            </span>
+            <h3 class="presentation__titre">Découvrir</h3>
+            <p class="presentation__texte">Parcourez un catalogue classé par genre et retrouvez un film en quelques secondes grâce à la recherche.</p>
+          </article>
+
+          <article class="presentation__carte">
+            <span class="presentation__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <path d="m12 3 2.7 5.8 6.3.8-4.6 4.3 1.2 6.1L12 17l-5.6 3 1.2-6.1L3 9.6l6.3-.8Z"/>
+              </svg>
+            </span>
+            <h3 class="presentation__titre">Comparer</h3>
+            <p class="presentation__texte">Consultez les notes sur 5 étoiles et repérez les incontournables avant de choisir votre prochaine séance.</p>
+          </article>
+
+          <article class="presentation__carte">
+            <span class="presentation__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <path d="M20.8 8.6a5.5 5.5 0 0 0-8.8-1.7L12 7l-.1-.1a5.5 5.5 0 0 0-8.8 6.5L12 21l8.9-7.6a5.5 5.5 0 0 0-.1-4.8Z"/>
+              </svg>
+            </span>
+            <h3 class="presentation__titre">Partager</h3>
+            <p class="presentation__texte">Ajoutez vos films aux favoris, notez-les et laissez un commentaire pour enrichir la collection.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied-de-page">
+    <div class="conteneur pied-de-page__contenu">
+      <div>
+        <p class="pied-de-page__marque">
+          <svg class="pied-de-page__logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="16" cy="16" r="4" fill="currentColor"/>
+            <path d="M16 3.5v7M16 21.5v7M3.5 16h7M21.5 16h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>CineScope</span>
+        </p>
+        <p class="pied-de-page__texte">L'explorateur de films pour les curieux et les passionnés de cinéma.</p>
+      </div>
+
+      <nav aria-label="Liens de pied de page">
+        <ul class="pied-de-page__liste">
+          <li><a class="pied-de-page__lien" href="index.html">Accueil</a></li>
+          <li><a class="pied-de-page__lien" href="pages/films.html">Films</a></li>
+          <li><a class="pied-de-page__lien" href="pages/favoris.html">Favoris</a></li>
+          <li><a class="pied-de-page__lien" href="pages/donner-avis.html">Donner son avis</a></li>
+        </ul>
+      </nav>
+
+      <p class="pied-de-page__mentions"><small>© 2026 CineScope — Projet pédagogique. Contenus et affiches fictifs.</small></p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/navigation.js"></script>
+</body>
+</html>

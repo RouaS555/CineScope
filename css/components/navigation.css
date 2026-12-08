@@ -1,0 +1,158 @@
+
+/* En-tête et navigation commune */
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--couleur-fond);
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.entete__contenu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--espace-3);
+  min-height: 4.25rem;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  margin-left: auto;
+}
+
+.navigation__marque {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-2);
+  font-family: var(--police-titres);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+
+  &:hover {
+    color: var(--couleur-texte);
+  }
+}
+
+.navigation__logo {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  color: var(--couleur-secondaire);
+}
+
+.navigation__bascule,
+.bouton-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  padding: 0;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--arrondi-complet);
+  background: var(--couleur-surface);
+  color: var(--couleur-texte);
+  transition: color var(--transition-rapide),
+              border-color var(--transition-rapide),
+              background-color var(--transition-rapide);
+
+  &:hover {
+    border-color: var(--couleur-secondaire);
+    color: var(--couleur-secondaire);
+  }
+}
+
+.navigation__icone,
+.bouton-theme__icone {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* Le menu mobile est un panneau déroulant sous l'en-tête */
+.navigation__liste {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: none;
+  flex-direction: column;
+  gap: var(--espace-1);
+  padding: var(--espace-3) var(--espace-4) var(--espace-4);
+  background: var(--couleur-fond);
+  border-bottom: 1px solid var(--couleur-bordure);
+  box-shadow: 0 24px 40px -24px rgba(3, 8, 18, 0.55);
+
+  &[data-ouvert="true"] {
+    display: flex;
+  }
+}
+
+.navigation__lien {
+  display: block;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--arrondi-petit);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--couleur-texte-secondaire);
+
+  &:hover {
+    color: var(--couleur-texte);
+    background: var(--couleur-surface);
+  }
+
+  &[aria-current="page"] {
+    color: var(--couleur-texte);
+    background: var(--couleur-surface);
+    box-shadow: inset 3px 0 0 var(--couleur-secondaire);
+  }
+}
+
+/* Icônes de thème : soleil en mode sombre, lune en mode clair */
+.bouton-theme__icone--lune {
+  display: none;
+}
+
+[data-theme="clair"] .bouton-theme__icone--soleil {
+  display: none;
+}
+
+[data-theme="clair"] .bouton-theme__icone--lune {
+  display: block;
+}
+
+@media (min-width: 40rem) {
+  .entete__contenu {
+    min-height: 4.5rem;
+  }
+
+  .navigation__bascule {
+    display: none;
+  }
+
+  .navigation__liste {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--espace-1);
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .navigation__lien {
+    padding: 0.5rem 0.8rem;
+
+    &[aria-current="page"] {
+      background: transparent;
+      box-shadow: inset 0 -2px 0 var(--couleur-secondaire);
+      border-radius: 0;
+    }
+  }
+}

@@ -1,0 +1,47 @@
+
+/* Bloc de présentation (accueil) */
+
+.presentation__liste {
+  display: grid;
+  gap: var(--espace-4);
+}
+
+.presentation__carte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+  padding: var(--espace-5);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--arrondi-moyen);
+}
+
+.presentation__icone {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--arrondi-petit);
+  background: rgba(124, 92, 252, 0.16);
+  color: var(--couleur-secondaire);
+
+  svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+}
+
+.presentation__titre {
+  font-size: 1.1rem;
+}
+
+.presentation__texte {
+  font-size: 0.92rem;
+}
+
+@media (min-width: 40rem) {
+  .presentation__liste {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--espace-5);
+  }
+}

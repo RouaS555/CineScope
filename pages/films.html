@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="sombre">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Films — CineScope</title>
+  <meta name="description" content="Parcourez le catalogue CineScope : recherche par titre ou réalisateur et filtres par genre.">
+  <link rel="icon" type="image/svg+xml" href="../assets/icones/favicon.svg">
+  <script>
+    (() => {
+      try {
+        const enregistre = localStorage.getItem("cinescope:theme");
+        const systeme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "sombre" : "clair";
+        document.documentElement.dataset.theme = (enregistre === "clair" || enregistre === "sombre") ? enregistre : systeme;
+      } catch (erreur) {
+        document.documentElement.dataset.theme = "sombre";
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur entete__contenu">
+      <a class="navigation__marque" href="../index.html">
+        <svg class="navigation__logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="16" cy="16" r="4" fill="currentColor"/>
+          <path d="M16 3.5v7M16 21.5v7M3.5 16h7M21.5 16h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>CineScope</span>
+      </a>
+
+      <nav class="navigation" aria-label="Navigation principale">
+        <button class="navigation__bascule" type="button" aria-expanded="false" aria-controls="menu-principal" data-bascule-menu>
+          <svg class="navigation__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span class="texte-masque" data-menu-texte>Ouvrir le menu</span>
+        </button>
+
+        <ul class="navigation__liste" id="menu-principal">
+          <li><a class="navigation__lien" href="../index.html">Accueil</a></li>
+          <li><a class="navigation__lien" href="films.html" aria-current="page">Films</a></li>
+          <li><a class="navigation__lien" href="favoris.html">Favoris</a></li>
+          <li><a class="navigation__lien" href="donner-avis.html">Donner son avis</a></li>
+        </ul>
+      </nav>
+
+      <button class="bouton-theme" type="button" data-bascule-theme aria-label="Activer le mode clair">
+        <svg class="bouton-theme__icone bouton-theme__icone--soleil" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+        </svg>
+        <svg class="bouton-theme__icone bouton-theme__icone--lune" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="conteneur">
+      <nav class="fil-ariane" aria-label="Fil d'Ariane">
+        <ol class="fil-ariane__liste">
+          <li class="fil-ariane__element">
+            <a class="fil-ariane__lien" href="../index.html">Accueil</a>
+            <span class="fil-ariane__separateur" aria-hidden="true">/</span>
+          </li>
+          <li class="fil-ariane__element">
+            <span aria-current="page">Films</span>
+          </li>
+        </ol>
+      </nav>
+
+      <div class="entete-page">
+        <h1 class="entete-page__titre">Tous les films</h1>
+        <p>Recherchez un film par titre ou par réalisateur, puis affinez la sélection par genre.</p>
+      </div>
+    </div>
+
+    <section class="bandeau bandeau--compact" aria-labelledby="titre-bandeau-films">
+      <img class="bandeau__image" src="../assets/images/bandeau-collection.svg" alt="" width="1600" height="700" loading="lazy">
+      <div class="conteneur bandeau__contenu">
+        <p class="bandeau__surtitre">Le catalogue</p>
+        <h2 class="bandeau__titre" id="titre-bandeau-films">Six films, six voyages.</h2>
+      </div>
+    </section>
+
+    <div class="catalogue conteneur">
+      <aside class="filtres" aria-labelledby="titre-filtres">
+        <h2 class="filtres__titre" id="titre-filtres">Filtrer</h2>
+
+        <div class="filtres__groupe filtres__groupe--recherche">
+          <label class="champ__etiquette" for="recherche-film">Rechercher un film</label>
+          <input class="champ__saisie" type="search" id="recherche-film" name="recherche" placeholder="Titre, genre, réalisateur…" autocomplete="off" data-recherche>
+        </div>
+
+        <fieldset class="filtres__groupe">
+          <legend class="filtres__titre">Genre</legend>
+          <div class="filtres__puces">
+            <button class="puce puce--actif" type="button" data-filtre-genre="tous" aria-pressed="true">Tous</button>
+            <button class="puce" type="button" data-filtre-genre="drame" aria-pressed="false">Drame</button>
+            <button class="puce" type="button" data-filtre-genre="science-fiction" aria-pressed="false">Science-fiction</button>
+            <button class="puce" type="button" data-filtre-genre="comedie" aria-pressed="false">Comédie</button>
+            <button class="puce" type="button" data-filtre-genre="thriller" aria-pressed="false">Thriller</button>
+            <button class="puce" type="button" data-filtre-genre="romance" aria-pressed="false">Romance</button>
+            <button class="puce" type="button" data-filtre-genre="aventure" aria-pressed="false">Aventure</button>
+          </div>
+        </fieldset>
+      </aside>
+
+      <section class="resultats" aria-labelledby="titre-resultats">
+        <div class="resultats__entete">
+          <h2 class="resultats__titre" id="titre-resultats">Catalogue</h2>
+          <p class="resultats__compteur" data-resultats aria-live="polite">6 films</p>
+        </div>
+
+        <ul class="grille-films" data-grille-films>
+          <li>
+            <article class="carte-film" data-film data-genre="aventure" data-titre="le cartographe" data-realisateur="sofia nakamura">
+              <a class="carte-film__lien" href="details-film.html?id=le-cartographe">
+                <div class="carte-film__affiche-conteneur">
+                  <img class="carte-film__affiche" src="../assets/images/affiche-le-cartographe.svg" alt="Affiche du film Le Cartographe" width="600" height="900" loading="lazy">
+                </div>
+                <div class="carte-film__corps">
+                  <h3 class="carte-film__titre">Le Cartographe</h3>
+                  <p class="carte-film__meta">Aventure · 2024 · 2 h 07</p>
+                  <p class="notation carte-film__note">
+                    <span class="notation__etoiles" aria-hidden="true">
+                      <span class="notation__etoiles-fond">★★★★★</span>
+                      <span class="notation__etoiles-remplies" style="--note: 70%">★★★★★</span>
+                    </span>
+                    <span class="notation__valeur" aria-hidden="true">3,5/5</span>
+                    <span class="texte-masque">Note : 3,5 sur 5</span>
+                  </p>
+                </div>
+              </a>
+            </article>
+          </li>
+
+          <li>
+            <article class="carte-film" data-film data-genre="science-fiction" data-titre="nebuleuse" data-realisateur="malik ferrand">
+              <a class="carte-film__lien" href="details-film.html?id=nebuleuse">
+                <div class="carte-film__affiche-conteneur">
+                  <img class="carte-film__affiche" src="../assets/images/affiche-nebuleuse.svg" alt="Affiche du film Nébuleuse" width="600" height="900" loading="lazy">
+                </div>
+                <div class="carte-film__corps">
+                  <h3 class="carte-film__titre">Nébuleuse</h3>
+                  <p class="carte-film__meta">Science-fiction · 2023 · 2 h 12</p>
+                  <p class="notation carte-film__note">
+                    <span class="notation__etoiles" aria-hidden="true">
+                      <span class="notation__etoiles-fond">★★★★★</span>
+                      <span class="notation__etoiles-remplies" style="--note: 80%">★★★★★</span>
+                    </span>
+                    <span class="notation__valeur" aria-hidden="true">4/5</span>
+                    <span class="texte-masque">Note : 4 sur 5</span>
+                  </p>
+                </div>
+              </a>
+            </article>
+          </li>
+
+          <li>
+            <article class="carte-film" data-film data-genre="drame" data-titre="les echos du silence" data-realisateur="claire vasseur">
+              <a class="carte-film__lien" href="details-film.html?id=les-echos-du-silence">
+                <div class="carte-film__affiche-conteneur">
+                  <img class="carte-film__affiche" src="../assets/images/affiche-les-echos-du-silence.svg" alt="Affiche du film Les Échos du silence" width="600" height="900" loading="lazy">
+                </div>
+                <div class="carte-film__corps">
+                  <h3 class="carte-film__titre">Les Échos du silence</h3>
+                  <p class="carte-film__meta">Drame · 2021 · 1 h 58</p>
+                  <p class="notation carte-film__note">
+                    <span class="notation__etoiles" aria-hidden="true">
+                      <span class="notation__etoiles-fond">★★★★★</span>
+                      <span class="notation__etoiles-remplies" style="--note: 90%">★★★★★</span>
+                    </span>
+                    <span class="notation__valeur" aria-hidden="true">4,5/5</span>
+                    <span class="texte-masque">Note : 4,5 sur 5</span>
+                  </p>
+                </div>
+              </a>
+            </article>
+          </li>
+
+          <li>
+            <article class="carte-film" data-film data-genre="comedie" data-titre="la derniere seance" data-realisateur="hugo bernard">
+              <a class="carte-film__lien" href="details-film.html?id=la-derniere-seance">
+                <div class="carte-film__affiche-conteneur">
+                  <img class="carte-film__affiche" src="../assets/images/affiche-la-derniere-seance.svg" alt="Affiche du film La Dernière Séance" width="600" height="900" loading="lazy">
+                </div>
+                <div class="carte-film__corps">
+                  <h3 class="carte-film__titre">La Dernière Séance</h3>
+                  <p class="carte-film__meta">Comédie · 2019 · 1 h 44</p>
+                  <p class="notation carte-film__note">
+                    <span class="notation__etoiles" aria-hidden="true">
+                      <span class="notation__etoiles-fond">★★★★★</span>
+                      <span class="notation__etoiles-remplies" style="--note: 70%">★★★★★</span>
+                    </span>
+                    <span class="notation__valeur" aria-hidden="true">3,5/5</span>
+                    <span class="texte-masque">Note : 3,5 sur 5</span>
+                  </p>
+                </div>
+              </a>
+            </article>
+          </li>
+
+          <li>
+            <article class="carte-film" data-film data-genre="thriller" data-titre="maree haute" data-realisateur="ines morel">
+              <a class="carte-film__lien" href="details-film.html?id=maree-haute">
+                <div class="carte-film__affiche-conteneur">
+                  <img class="carte-film__affiche" src="../assets/images/affiche-maree-haute.svg" alt="Affiche du film Marée Haute" width="600" height="900" loading="lazy">
+                </div>
+                <div class="carte-film__corps">
+                  <h3 class="carte-film__titre">Marée Haute</h3>
+                  <p class="carte-film__meta">Thriller · 2022 · 2 h 01</p>
+                  <p class="notation carte-film__note">
+                    <span class="notation__etoiles" aria-hidden="true">
+                      <span class="notation__etoiles-fond">★★★★★</span>
+                      <span class="notation__etoiles-remplies" style="--note: 80%">★★★★★</span>
+                    </span>
+                    <span class="notation__valeur" aria-hidden="true">4/5</span>
+                    <span class="texte-masque">Note : 4 sur 5</span>
+                  </p>
+                </div>
+              </a>
+            </article>
+          </li>
+
+          <li>
+            <article class="carte-film" data-film data-genre="romance" data-titre="cendres et miel" data-realisateur="thomas leroy">
+              <a class="carte-film__lien" href="details-film.html?id=cendres-et-miel">
+                <div class="carte-film__affiche-conteneur">
+                  <img class="carte-film__affiche" src="../assets/images/affiche-cendres-et-miel.svg" alt="Affiche du film Cendres et Miel" width="600" height="900" loading="lazy">
+                </div>
+                <div class="carte-film__corps">
+                  <h3 class="carte-film__titre">Cendres et Miel</h3>
+                  <p class="carte-film__meta">Romance · 2020 · 1 h 49</p>
+                  <p class="notation carte-film__note">
+                    <span class="notation__etoiles" aria-hidden="true">
+                      <span class="notation__etoiles-fond">★★★★★</span>
+                      <span class="notation__etoiles-remplies" style="--note: 90%">★★★★★</span>
+                    </span>
+                    <span class="notation__valeur" aria-hidden="true">4,5/5</span>
+                    <span class="texte-masque">Note : 4,5 sur 5</span>
+                  </p>
+                </div>
+              </a>
+            </article>
+          </li>
+        </ul>
+
+        <p class="resultats__vide" data-aucun-resultat role="status" hidden>Aucun film ne correspond à votre recherche. Essayez un autre titre ou choisissez « Tous ».</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pied-de-page">
+    <div class="conteneur pied-de-page__contenu">
+      <div>
+        <p class="pied-de-page__marque">
+          <svg class="pied-de-page__logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="16" cy="16" r="4" fill="currentColor"/>
+            <path d="M16 3.5v7M16 21.5v7M3.5 16h7M21.5 16h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>CineScope</span>
+        </p>
+        <p class="pied-de-page__texte">L'explorateur de films pour les curieux et les passionnés de cinéma.</p>
+      </div>
+
+      <nav aria-label="Liens de pied de page">
+        <ul class="pied-de-page__liste">
+          <li><a class="pied-de-page__lien" href="../index.html">Accueil</a></li>
+          <li><a class="pied-de-page__lien" href="films.html">Films</a></li>
+          <li><a class="pied-de-page__lien" href="favoris.html">Favoris</a></li>
+          <li><a class="pied-de-page__lien" href="donner-avis.html">Donner son avis</a></li>
+        </ul>
+      </nav>
+
+      <p class="pied-de-page__mentions"><small>© 2026 CineScope — Projet pédagogique. Contenus et affiches fictifs.</small></p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/theme.js"></script>
+  <script type="module" src="../js/navigation.js"></script>
+  <script type="module" src="../js/films.js"></script>
+</body>
+</html>

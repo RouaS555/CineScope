@@ -1,0 +1,39 @@
+
+/* Notation en étoiles (affichage) */
+
+.notation {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.notation__etoiles {
+  position: relative;
+  display: inline-block;
+  color: rgba(148, 163, 184, 0.5);
+  font-size: 1.1em;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.notation__etoiles-remplies {
+  position: absolute;
+  inset: 0;
+  width: var(--note, 100%);
+  overflow: hidden;
+  color: var(--couleur-etoile);
+  white-space: nowrap;
+}
+
+.notation__valeur {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--couleur-texte-secondaire);
+  font-variant-numeric: tabular-nums;
+}
+
+.notation--grande {
+  font-size: 1.5rem;
+}

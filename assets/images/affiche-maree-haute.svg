@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="Affiche du film Marée Haute">
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#062B3D"/>
+      <stop offset="0.6" stop-color="#04202E"/>
+      <stop offset="1" stop-color="#031019"/>
+    </linearGradient>
+    <radialGradient id="lune" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#E7F6FF"/>
+      <stop offset="0.7" stop-color="#9ED6E8"/>
+      <stop offset="1" stop-color="#9ED6E8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vague" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0E6C86" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#031019" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="voile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#031019" stop-opacity="0"/>
+      <stop offset="1" stop-color="#031019" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="900" fill="url(#fond)"/>
+  <circle cx="430" cy="210" r="110" fill="url(#lune)"/>
+  <circle cx="430" cy="210" r="62" fill="#EAF9FF" opacity="0.85"/>
+
+  <g fill="none" stroke-width="2.5">
+    <path d="M0 360c80-26 140 24 220 0s150 22 230-4 120 10 150 4" stroke="#20C4D8" stroke-opacity="0.4"/>
+    <path d="M0 410c80-26 140 24 220 0s150 22 230-4 120 10 150 4" stroke="#20C4D8" stroke-opacity="0.3"/>
+    <path d="M0 470c80-30 150 26 230 0s140 24 220-4 110 12 150 2" stroke="#20C4D8" stroke-opacity="0.22"/>
+  </g>
+  <path d="M0 520c90-40 150 14 240-6s140 30 220 0 90 12 140 2V900H0Z" fill="url(#vague)"/>
+  <path d="M0 610c100-34 160 20 260-2s150 26 230-2 80 10 110 4V900H0Z" fill="#04202E" opacity="0.9"/>
+  <path d="M0 700c90-26 160 18 250-2s150 22 240-4 80 8 110 2V900H0Z" fill="#031019"/>
+
+  <rect y="600" width="600" height="300" fill="url(#voile)"/>
+
+  <g font-family="Poppins, Segoe UI, Helvetica, Arial, sans-serif" fill="#EAF9FF">
+    <text x="48" y="770" font-size="58" font-weight="700" letter-spacing="-1">Marée</text>
+    <text x="48" y="828" font-size="58" font-weight="700" letter-spacing="-1">Haute</text>
+    <text x="48" y="868" font-size="20" font-weight="500" letter-spacing="4" fill="#8FD4E4">THRILLER · 2022</text>
+  </g>
+</svg>

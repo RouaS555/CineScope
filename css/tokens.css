@@ -11,6 +11,7 @@
   --gris-clair: #CBD5E1;
   --gris: #94A3B8;
   --gris-fonce: #334155;
+  --or: #F0B429;
 
   /* Typographie */
   --police-titres: "Poppins", sans-serif;
@@ -49,6 +50,7 @@
   --couleur-principale: var(--violet);
   --couleur-secondaire: var(--cyan);
   --couleur-bordure: var(--gris-fonce);
+  --couleur-etoile: var(--or);
 }
 
 /* 3. MODE CLAIR */
@@ -63,4 +65,5 @@
   --couleur-principale: #6941E8;
   --couleur-secondaire: #087F91;
   --couleur-bordure: #E2E8F0;
+  --couleur-etoile: #B7791F;
 }

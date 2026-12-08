@@ -1,0 +1,67 @@
+
+/* Pied de page */
+
+.pied-de-page {
+  margin-top: var(--espace-7);
+  background: var(--couleur-surface);
+  border-top: 1px solid var(--couleur-bordure);
+}
+
+.pied-de-page__contenu {
+  display: grid;
+  gap: var(--espace-5);
+  padding-block: var(--espace-6);
+}
+
+.pied-de-page__marque {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--police-titres);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.pied-de-page__logo {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--couleur-secondaire);
+}
+
+.pied-de-page__texte {
+  max-width: 36ch;
+  margin-top: var(--espace-3);
+  font-size: 0.9rem;
+}
+
+.pied-de-page__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+.pied-de-page__lien {
+  color: var(--couleur-texte-secondaire);
+
+  &:hover {
+    color: var(--couleur-secondaire);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.pied-de-page__mentions {
+  grid-column: 1 / -1;
+  padding-top: var(--espace-4);
+  border-top: 1px solid var(--couleur-bordure);
+  font-size: 0.8rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+@media (min-width: 40rem) {
+  .pied-de-page__contenu {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+}

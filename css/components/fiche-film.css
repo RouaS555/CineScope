@@ -1,0 +1,105 @@
+
+/* Fiche détaillée d'un film */
+
+.fiche-film {
+  display: grid;
+  gap: var(--espace-6);
+  padding-block: var(--espace-6) var(--espace-7);
+}
+
+.fiche-film__affiche-bloc {
+  max-width: 22rem;
+}
+
+.fiche-film__affiche {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--arrondi-grand);
+  box-shadow: 0 30px 60px -30px rgba(3, 8, 18, 0.75);
+}
+
+.fiche-film__contenu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+  max-width: 62ch;
+}
+
+.fiche-film__surtitre {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--couleur-secondaire);
+}
+
+.fiche-film__titre {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.fiche-film__meta {
+  font-size: 0.95rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+.fiche-film__synopsis {
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.fiche-film__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-3);
+  margin-top: var(--espace-2);
+}
+
+.fiche-film__confirmation {
+  min-height: 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--couleur-secondaire);
+}
+
+.fiche-film__infos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-4);
+  margin-top: var(--espace-2);
+  padding-top: var(--espace-4);
+  border-top: 1px solid var(--couleur-bordure);
+}
+
+.fiche-film__info dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--couleur-texte-secondaire);
+}
+
+.fiche-film__info dd {
+  margin-top: 0.2rem;
+  font-weight: 600;
+}
+
+@media (min-width: 40rem) {
+  .fiche-film {
+    grid-template-columns: minmax(13rem, 18rem) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--espace-7);
+  }
+
+  .fiche-film__infos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .fiche-film {
+    grid-template-columns: 20rem minmax(0, 1fr);
+  }
+}

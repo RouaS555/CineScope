@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="Affiche du film Nébuleuse">
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#1B1440"/>
+      <stop offset="0.55" stop-color="#120E2C"/>
+      <stop offset="1" stop-color="#070617"/>
+    </linearGradient>
+    <radialGradient id="nebuleuse1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7C5CFC" stop-opacity="0.8"/>
+      <stop offset="0.55" stop-color="#5A3FD6" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#5A3FD6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebuleuse2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#20C4D8" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#20C4D8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="voile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070617" stop-opacity="0"/>
+      <stop offset="1" stop-color="#070617" stop-opacity="0.96"/>
+    </linearGradient>
+    <filter id="flou" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+
+  <rect width="600" height="900" fill="url(#fond)"/>
+  <ellipse cx="330" cy="320" rx="240" ry="170" fill="url(#nebuleuse1)" filter="url(#flou)"/>
+  <ellipse cx="210" cy="430" rx="190" ry="120" fill="url(#nebuleuse2)" filter="url(#flou)" opacity="0.7"/>
+  <circle cx="360" cy="300" r="86" fill="#0A0920" stroke="#7C5CFC" stroke-opacity="0.55" stroke-width="2"/>
+  <ellipse cx="360" cy="300" rx="140" ry="34" fill="none" stroke="#20C4D8" stroke-opacity="0.7" stroke-width="2" transform="rotate(-16 360 300)"/>
+
+  <g fill="#E8F6FF">
+    <circle cx="90" cy="150" r="2.4"/>
+    <circle cx="180" cy="96" r="1.6" opacity="0.8"/>
+    <circle cx="250" cy="190" r="1.9" opacity="0.7"/>
+    <circle cx="470" cy="140" r="2.2"/>
+    <circle cx="520" cy="250" r="1.5" opacity="0.8"/>
+    <circle cx="120" cy="300" r="1.7" opacity="0.7"/>
+    <circle cx="480" cy="420" r="1.8" opacity="0.6"/>
+    <circle cx="150" cy="500" r="1.4" opacity="0.6"/>
+    <circle cx="540" cy="520" r="2" opacity="0.7"/>
+  </g>
+
+  <rect y="560" width="600" height="340" fill="url(#voile)"/>
+
+  <g font-family="Poppins, Segoe UI, Helvetica, Arial, sans-serif" fill="#FFFFFF">
+    <text x="48" y="800" font-size="58" font-weight="700" letter-spacing="-1">Nébuleuse</text>
+    <text x="48" y="866" font-size="20" font-weight="500" letter-spacing="4" fill="#A9C6FF">SCIENCE-FICTION · 2023</text>
+  </g>
+</svg>

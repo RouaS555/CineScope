@@ -1,0 +1,41 @@
+
+/* Fil d'Ariane */
+
+.fil-ariane {
+  padding-top: var(--espace-4);
+  font-size: 0.85rem;
+}
+
+.fil-ariane__liste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+.fil-ariane__element {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.fil-ariane__lien {
+  border-radius: var(--arrondi-petit);
+
+  &:hover {
+    color: var(--couleur-secondaire);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.fil-ariane__separateur {
+  color: var(--gris);
+  user-select: none;
+}
+
+.fil-ariane [aria-current="page"] {
+  color: var(--couleur-texte);
+  font-weight: 600;
+}

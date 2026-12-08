@@ -1,0 +1,80 @@
+
+/* Boutons */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-2);
+  padding: 0.8rem 1.6rem;
+  border: 1px solid transparent;
+  border-radius: var(--arrondi-complet);
+  font-family: var(--police-texte);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition: transform var(--transition-rapide),
+              background-color var(--transition-rapide),
+              border-color var(--transition-rapide),
+              color var(--transition-rapide),
+              box-shadow var(--transition-rapide);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &--principal {
+    background: var(--couleur-principale);
+    color: var(--blanc);
+    box-shadow: 0 14px 30px -16px rgba(124, 92, 252, 0.9);
+
+    &:hover {
+      color: var(--blanc);
+      background: #6B4CF0;
+    }
+  }
+
+  &--secondaire {
+    background: transparent;
+    border-color: var(--couleur-bordure);
+    color: var(--couleur-texte);
+
+    &:hover {
+      color: var(--couleur-secondaire);
+      border-color: var(--couleur-secondaire);
+    }
+  }
+
+  /* Variante lisible sur le bandeau sombre */
+  &--clair {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.45);
+    color: var(--blanc);
+
+    &:hover {
+      color: var(--blanc);
+      background: rgba(255, 255, 255, 0.24);
+    }
+  }
+
+  &__icone {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+  }
+}
+
+/* Bouton favori : le cœur se remplit quand le film est enregistré */
+[data-favori] .bouton__icone {
+  fill: none;
+  stroke: currentColor;
+}
+
+[data-favori][aria-pressed="true"] .bouton__icone {
+  fill: currentColor;
+}

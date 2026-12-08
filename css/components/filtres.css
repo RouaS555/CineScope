@@ -1,0 +1,92 @@
+
+/* Puces de genre et filtres du catalogue */
+
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+}
+
+.puce {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--arrondi-complet);
+  background: transparent;
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color var(--transition-rapide),
+              border-color var(--transition-rapide),
+              background-color var(--transition-rapide);
+
+  &:hover {
+    color: var(--couleur-texte);
+    border-color: var(--couleur-secondaire);
+  }
+
+  &--actif,
+  &[aria-pressed="true"] {
+    background: var(--couleur-principale);
+    border-color: var(--couleur-principale);
+    color: var(--blanc);
+  }
+}
+
+.filtres {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-5);
+  padding: var(--espace-5);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--arrondi-moyen);
+}
+
+.filtres__titre {
+  font-size: 1.05rem;
+}
+
+.filtres__groupe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+  min-width: 0;
+  border: 0;
+}
+
+.filtres__groupe--recherche {
+  flex: 2 1 16rem;
+}
+
+.filtres__puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+}
+
+@media (min-width: 40rem) {
+  .filtres {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--espace-4);
+  }
+
+  .filtres__groupe {
+    flex: 1 1 14rem;
+  }
+}
+
+/* Sur desktop, les filtres restent visibles dans la colonne de gauche */
+@media (min-width: 64rem) {
+  .filtres {
+    position: sticky;
+    top: 5.5rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--espace-5);
+  }
+}

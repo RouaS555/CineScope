@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="sombre">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le Cartographe — CineScope</title>
+  <meta name="description" content="Fiche du film Le Cartographe : genre, année, durée, réalisateur, note, synopsis et actions.">
+  <link rel="icon" type="image/svg+xml" href="../assets/icones/favicon.svg">
+  <script>
+    (() => {
+      try {
+        const enregistre = localStorage.getItem("cinescope:theme");
+        const systeme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "sombre" : "clair";
+        document.documentElement.dataset.theme = (enregistre === "clair" || enregistre === "sombre") ? enregistre : systeme;
+      } catch (erreur) {
+        document.documentElement.dataset.theme = "sombre";
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur entete__contenu">
+      <a class="navigation__marque" href="../index.html">
+        <svg class="navigation__logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="16" cy="16" r="4" fill="currentColor"/>
+          <path d="M16 3.5v7M16 21.5v7M3.5 16h7M21.5 16h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>CineScope</span>
+      </a>
+
+      <nav class="navigation" aria-label="Navigation principale">
+        <button class="navigation__bascule" type="button" aria-expanded="false" aria-controls="menu-principal" data-bascule-menu>
+          <svg class="navigation__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span class="texte-masque" data-menu-texte>Ouvrir le menu</span>
+        </button>
+
+        <ul class="navigation__liste" id="menu-principal">
+          <li><a class="navigation__lien" href="../index.html">Accueil</a></li>
+          <li><a class="navigation__lien" href="films.html" aria-current="page">Films</a></li>
+          <li><a class="navigation__lien" href="favoris.html">Favoris</a></li>
+          <li><a class="navigation__lien" href="donner-avis.html">Donner son avis</a></li>
+        </ul>
+      </nav>
+
+      <button class="bouton-theme" type="button" data-bascule-theme aria-label="Activer le mode clair">
+        <svg class="bouton-theme__icone bouton-theme__icone--soleil" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+        </svg>
+        <svg class="bouton-theme__icone bouton-theme__icone--lune" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="conteneur">
+      <nav class="fil-ariane" aria-label="Fil d'Ariane">
+        <ol class="fil-ariane__liste">
+          <li class="fil-ariane__element">
+            <a class="fil-ariane__lien" href="../index.html">Accueil</a>
+            <span class="fil-ariane__separateur" aria-hidden="true">/</span>
+          </li>
+          <li class="fil-ariane__element">
+            <a class="fil-ariane__lien" href="films.html">Films</a>
+            <span class="fil-ariane__separateur" aria-hidden="true">/</span>
+          </li>
+          <li class="fil-ariane__element">
+            <span aria-current="page" data-detail-fil-ariane>Le Cartographe</span>
+          </li>
+        </ol>
+      </nav>
+
+      <article class="fiche-film" data-detail-film>
+        <div class="fiche-film__affiche-bloc">
+          <img class="fiche-film__affiche" src="../assets/images/affiche-le-cartographe.svg" alt="Affiche du film Le Cartographe" width="600" height="900" data-detail-affiche>
+        </div>
+
+        <div class="fiche-film__contenu">
+          <p class="fiche-film__surtitre" data-detail-genre>Aventure</p>
+          <h1 class="fiche-film__titre" data-detail-titre>Le Cartographe</h1>
+          <p class="fiche-film__meta">
+            <span data-detail-annee>2024</span> ·
+            <span data-detail-duree>2 h 07</span> ·
+            Réalisé par <span data-detail-realisateur>Sofia Nakamura</span>
+          </p>
+
+          <p class="notation notation--grande" data-detail-note>
+            <span class="notation__etoiles" aria-hidden="true">
+              <span class="notation__etoiles-fond">★★★★★</span>
+              <span class="notation__etoiles-remplies" style="--note: 70%" data-detail-etoiles>★★★★★</span>
+            </span>
+            <span class="notation__valeur" aria-hidden="true" data-detail-valeur>3,5/5</span>
+            <span class="texte-masque" data-detail-note-masquee>Note : 3,5 sur 5</span>
+          </p>
+
+          <p class="fiche-film__synopsis" data-detail-synopsis>À la fin du XIXe siècle, une cartographe intrépide traverse des terres oubliées pour dessiner la première carte d'une vallée légendaire. Au fil du voyage, la frontière entre le monde réel et ses rêves s'efface.</p>
+
+          <div class="fiche-film__actions">
+            <button class="bouton bouton--principal" type="button" data-favori data-film-id="le-cartographe" data-film-titre="Le Cartographe" aria-pressed="false">
+              <svg class="bouton__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke-width="2" stroke-linejoin="round">
+                <path d="M20.8 8.6a5.5 5.5 0 0 0-8.8-1.7L12 7l-.1-.1a5.5 5.5 0 0 0-8.8 6.5L12 21l8.9-7.6a5.5 5.5 0 0 0-.1-4.8Z"/>
+              </svg>
+              <span data-favori-texte>Ajouter aux favoris</span>
+            </button>
+
+            <a class="bouton bouton--secondaire" href="donner-avis.html?film=le-cartographe" data-detail-lien-avis>Donner son avis</a>
+          </div>
+
+          <p class="fiche-film__confirmation" data-confirmation role="status" aria-live="polite"></p>
+
+          <dl class="fiche-film__infos">
+            <div class="fiche-film__info">
+              <dt>Réalisateur</dt>
+              <dd data-detail-info-realisateur>Sofia Nakamura</dd>
+            </div>
+            <div class="fiche-film__info">
+              <dt>Année</dt>
+              <dd data-detail-info-annee>2024</dd>
+            </div>
+            <div class="fiche-film__info">
+              <dt>Durée</dt>
+              <dd data-detail-info-duree>2 h 07</dd>
+            </div>
+            <div class="fiche-film__info">
+              <dt>Genre</dt>
+              <dd data-detail-info-genre>Aventure</dd>
+            </div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="pied-de-page">
+    <div class="conteneur pied-de-page__contenu">
+      <div>
+        <p class="pied-de-page__marque">
+          <svg class="pied-de-page__logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="16" cy="16" r="4" fill="currentColor"/>
+            <path d="M16 3.5v7M16 21.5v7M3.5 16h7M21.5 16h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>CineScope</span>
+        </p>
+        <p class="pied-de-page__texte">L'explorateur de films pour les curieux et les passionnés de cinéma.</p>
+      </div>
+
+      <nav aria-label="Liens de pied de page">
+        <ul class="pied-de-page__liste">
+          <li><a class="pied-de-page__lien" href="../index.html">Accueil</a></li>
+          <li><a class="pied-de-page__lien" href="films.html">Films</a></li>
+          <li><a class="pied-de-page__lien" href="favoris.html">Favoris</a></li>
+          <li><a class="pied-de-page__lien" href="donner-avis.html">Donner son avis</a></li>
+        </ul>
+      </nav>
+
+      <p class="pied-de-page__mentions"><small>© 2026 CineScope — Projet pédagogique. Contenus et affiches fictifs.</small></p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/theme.js"></script>
+  <script type="module" src="../js/navigation.js"></script>
+  <script type="module" src="../js/films.js"></script>
+  <script type="module" src="../js/favoris.js"></script>
+</body>
+</html>

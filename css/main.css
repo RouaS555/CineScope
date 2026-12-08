@@ -1,9 +1,10 @@
 
 /* Organisation des fichiers CSS */
 
-@import url("./tokens.css");
+@layer reset, tokens, base, layout, components, utilities;
 
-@layer reset, base, layout, components, utilities;
+/* Design tokens */
+@import url("./tokens.css") layer(tokens);
 
 /* Styles de base */
 @import url("./reset.css") layer(reset);
@@ -19,6 +20,11 @@
 @import url("./components/filtres.css") layer(components);
 @import url("./components/notation.css") layer(components);
 @import url("./components/champ.css") layer(components);
+@import url("./components/bandeau.css") layer(components);
+@import url("./components/fil-ariane.css") layer(components);
+@import url("./components/fiche-film.css") layer(components);
+@import url("./components/presentation.css") layer(components);
+@import url("./components/pied-de-page.css") layer(components);
 
 /* Classes utilitaires */
 @import url("./utilities.css") layer(utilities);

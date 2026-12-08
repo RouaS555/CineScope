@@ -1,0 +1,74 @@
+[
+  {
+    "id": "le-cartographe",
+    "titre": "Le Cartographe",
+    "genre": "Aventure",
+    "genreId": "aventure",
+    "annee": 2024,
+    "duree": "2 h 07",
+    "realisateur": "Sofia Nakamura",
+    "note": 3.5,
+    "synopsis": "À la fin du XIXe siècle, une cartographe intrépide traverse des terres oubliées pour dessiner la première carte d'une vallée légendaire. Au fil du voyage, la frontière entre le monde réel et ses rêves s'efface.",
+    "affiche": "assets/images/affiche-le-cartographe.svg"
+  },
+  {
+    "id": "nebuleuse",
+    "titre": "Nébuleuse",
+    "genre": "Science-fiction",
+    "genreId": "science-fiction",
+    "annee": 2023,
+    "duree": "2 h 12",
+    "realisateur": "Malik Ferrand",
+    "note": 4,
+    "synopsis": "En 2087, une équipe de scientifiques capte un signal venu d'une nébuleuse lointaine. Leur réponse va bouleverser la définition même de l'humanité.",
+    "affiche": "assets/images/affiche-nebuleuse.svg"
+  },
+  {
+    "id": "les-echos-du-silence",
+    "titre": "Les Échos du silence",
+    "genre": "Drame",
+    "genreId": "drame",
+    "annee": 2021,
+    "duree": "1 h 58",
+    "realisateur": "Claire Vasseur",
+    "note": 4.5,
+    "synopsis": "Dans un village de montagne, une pianiste qui perd l'audience retrouve un carnet de partitions oubliées. Chaque note la ramène vers un secret de famille enfoui.",
+    "affiche": "assets/images/affiche-les-echos-du-silence.svg"
+  },
+  {
+    "id": "la-derniere-seance",
+    "titre": "La Dernière Séance",
+    "genre": "Comédie",
+    "genreId": "comedie",
+    "annee": 2019,
+    "duree": "1 h 44",
+    "realisateur": "Hugo Bernard",
+    "note": 3.5,
+    "synopsis": "Le gérant d'un cinéma de quartier menacé de fermeture organise une soirée d'adieu mémorable. Entre cinéphiles excentriques et projecteurs capricieux, rien ne se passe comme prévu.",
+    "affiche": "assets/images/affiche-la-derniere-seance.svg"
+  },
+  {
+    "id": "maree-haute",
+    "titre": "Marée Haute",
+    "genre": "Thriller",
+    "genreId": "thriller",
+    "annee": 2022,
+    "duree": "2 h 01",
+    "realisateur": "Inès Morel",
+    "note": 4,
+    "synopsis": "Sur une île battue par les tempêtes, une garde-côte découvre une épave qui n'aurait jamais dû réapparaître. L'enquête réveille les rancunes d'une communauté isolée.",
+    "affiche": "assets/images/affiche-maree-haute.svg"
+  },
+  {
+    "id": "cendres-et-miel",
+    "titre": "Cendres et Miel",
+    "genre": "Romance",
+    "genreId": "romance",
+    "annee": 2020,
+    "duree": "1 h 49",
+    "realisateur": "Thomas Leroy",
+    "note": 4.5,
+    "synopsis": "Deux anciens amis d'enfance se retrouvent dans une maison de famille en Provence le temps d'un été. Entre les souvenirs et les non-dits, ils réapprennent à s'aimer.",
+    "affiche": "assets/images/affiche-cendres-et-miel.svg"
+  }
+]

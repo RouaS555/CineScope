@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="Affiche du film Les Échos du silence">
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#0B2B34"/>
+      <stop offset="1" stop-color="#06141B"/>
+    </linearGradient>
+    <linearGradient id="voile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06141B" stop-opacity="0"/>
+      <stop offset="1" stop-color="#06141B" stop-opacity="0.95"/>
+    </linearGradient>
+    <radialGradient id="lueur" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#20C4D8" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#20C4D8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="900" fill="url(#fond)"/>
+  <circle cx="320" cy="330" r="210" fill="url(#lueur)"/>
+
+  <g fill="none" stroke="#20C4D8">
+    <circle cx="320" cy="330" r="54" stroke-opacity="0.55" stroke-width="2"/>
+    <circle cx="320" cy="330" r="104" stroke-opacity="0.4" stroke-width="2"/>
+    <circle cx="320" cy="330" r="158" stroke-opacity="0.28" stroke-width="2"/>
+    <circle cx="320" cy="330" r="214" stroke-opacity="0.18" stroke-width="2"/>
+    <circle cx="320" cy="330" r="272" stroke-opacity="0.1" stroke-width="2"/>
+  </g>
+  <circle cx="320" cy="330" r="9" fill="#BEF4FB"/>
+  <path d="M48 330h120" stroke="#20C4D8" stroke-width="2" stroke-opacity="0.6"/>
+  <path d="M472 330h80" stroke="#20C4D8" stroke-width="2" stroke-opacity="0.6"/>
+
+  <rect y="560" width="600" height="340" fill="url(#voile)"/>
+
+  <g font-family="Poppins, Segoe UI, Helvetica, Arial, sans-serif" fill="#FFFFFF">
+    <text x="48" y="770" font-size="52" font-weight="700" letter-spacing="-1">Les Échos</text>
+    <text x="48" y="826" font-size="52" font-weight="700" letter-spacing="-1">du silence</text>
+    <text x="48" y="866" font-size="20" font-weight="500" letter-spacing="4" fill="#9FDDE6">DRAME · 2021</text>
+  </g>
+</svg>

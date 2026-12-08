@@ -1,0 +1,95 @@
+
+/* Bandeau de collection (accueil et pages de section) */
+
+.bandeau {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(24rem, 58vw, 34rem);
+  overflow: hidden;
+  isolation: isolate;
+  border-bottom: 1px solid var(--couleur-bordure);
+  background: var(--bleu-nuit);
+}
+
+.bandeau__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bandeau::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background:
+    linear-gradient(to top,
+      rgba(16, 24, 39, 0.96) 0%,
+      rgba(16, 24, 39, 0.55) 45%,
+      rgba(16, 24, 39, 0.1) 80%),
+    linear-gradient(to right,
+      rgba(16, 24, 39, 0.88) 0%,
+      rgba(16, 24, 39, 0.2) 60%,
+      transparent 100%);
+}
+
+.bandeau__contenu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-4);
+  padding-block: var(--espace-7);
+  color: var(--blanc);
+}
+
+.bandeau__surtitre {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.bandeau__titre {
+  max-width: 16ch;
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.bandeau__accroche {
+  max-width: 52ch;
+  font-size: 1.02rem;
+  color: var(--gris-clair);
+}
+
+.bandeau__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-3);
+  margin-top: var(--espace-2);
+}
+
+/* Variante compacte utilisée en tête des pages de section */
+.bandeau--compact {
+  align-items: center;
+  min-height: 12rem;
+}
+
+.bandeau--compact .bandeau__contenu {
+  padding-block: var(--espace-6);
+}
+
+.bandeau--compact .bandeau__titre {
+  max-width: 30ch;
+  font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+}
+
+.bandeau--compact .bandeau__surtitre {
+  font-size: 0.72rem;
+}
