@@ -1,14 +1,17 @@
-
 /* Carte de film */
 
 .carte-film {
+  display: flex;
+  flex-direction: column;
   height: 100%;
+  container-type: inline-size;
+  container-name: carte-film;
 }
 
 .carte-film__lien {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  height: 100%;
   overflow: hidden;
   background: var(--couleur-surface);
   border: 1px solid var(--couleur-bordure);
@@ -65,4 +68,24 @@
 .carte-film__note {
   margin-top: auto;
   padding-top: 0.5rem;
+}
+
+/* Bouton de retrait des favoris */
+
+.carte-film > .bouton {
+  align-self: flex-start;
+  margin: var(--espace-3) var(--espace-4) var(--espace-4);
+}
+
+/* Adaptation selon la largeur de la carte */
+
+@container carte-film (min-width: 16rem) {
+  .carte-film__corps {
+    gap: var(--espace-2);
+    padding: var(--espace-5);
+  }
+
+  .carte-film__titre {
+    font-size: 1.15rem;
+  }
 }

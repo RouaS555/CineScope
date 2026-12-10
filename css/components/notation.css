@@ -12,7 +12,7 @@
 .notation__etoiles {
   position: relative;
   display: inline-block;
-  color: rgba(148, 163, 184, 0.5);
+  color: var(--couleur-etoile-vide);
   font-size: 1.1em;
   letter-spacing: 0.12em;
   white-space: nowrap;
@@ -36,4 +36,42 @@
 
 .notation--grande {
   font-size: 1.5rem;
+}
+
+/* Notation interactive pour les avis */
+
+.notation-interactive {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  font-size: 2rem;
+}
+
+.notation-interactive input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.notation-interactive label {
+  color: var(--couleur-etoile-vide);
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.notation-interactive label:hover {
+  transform: scale(1.15);
+}
+
+.notation-interactive label:hover,
+.notation-interactive label:hover ~ label,
+.notation-interactive input:checked ~ label {
+  color: var(--couleur-etoile);
+}
+
+.notation-interactive input:focus-visible + label {
+  outline: 2px solid var(--couleur-secondaire);
+  outline-offset: 4px;
+  border-radius: 3px;
 }
