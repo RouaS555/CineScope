@@ -131,6 +131,8 @@ function selectionnerFilm(film) {
   fermerResultats();
 
   erreurFilm.hidden = true;
+  rechercheFilm.removeAttribute("aria-invalid");
+  rechercheFilm.setAttribute("aria-describedby", "aide-recherche-film");
   filmVide.hidden = true;
 
   afficheFilm.src = `../${film.affiche}`;
@@ -155,6 +157,8 @@ rechercheFilm.addEventListener("input", () => {
   filmVide.hidden = false;
 
   erreurFilm.hidden = true;
+  rechercheFilm.removeAttribute("aria-invalid");
+  rechercheFilm.setAttribute("aria-describedby", "aide-recherche-film");
   rechercheFilm.setCustomValidity("");
 
   afficherResultats(rechercheFilm.value);
@@ -268,6 +272,8 @@ formulaire.addEventListener("submit", async (evenement) => {
     erreurFilm.textContent =
       "Veuillez sélectionner un film dans les résultats.";
     erreurFilm.hidden = false;
+    rechercheFilm.setAttribute("aria-invalid", "true");
+    rechercheFilm.setAttribute("aria-describedby", "aide-recherche-film erreur-film");
 
     rechercheFilm.setCustomValidity("Veuillez sélectionner un film.");
     rechercheFilm.reportValidity();
@@ -298,6 +304,8 @@ formulaire.addEventListener("submit", async (evenement) => {
     formulaire.reset();
 
     filmChoisi.value = "";
+    rechercheFilm.removeAttribute("aria-invalid");
+    rechercheFilm.setAttribute("aria-describedby", "aide-recherche-film");
     afficheFilm.hidden = true;
     titreFilm.hidden = true;
     detailsFilm.hidden = true;
